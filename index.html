@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CPIT 405 · Lab 7 | Photo Search</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="toolbar">
+      <h1>Unsplash API <span>Lab 7</span></h1>
+      <form id="search-form" role="search">
+        <label class="sr-only" for="query">Search photos</label>
+        <input id="query" type="search" placeholder="Search photos…" value="Makkah" required>
+        <button type="button" data-method="xhr">Search using XHR</button>
+        <button type="button" data-method="promise">Search using fetch (promises)</button>
+        <button type="button" data-method="async">Search using fetch (async/await)</button>
+      </form>
+    </div>
+  </header>
+  <main>
+    <section class="settings" aria-label="API configuration">
+      <div class="key-field">
+        <label for="access-key">Unsplash Access Key</label>
+        <input type="password" id="access-key" placeholder="Paste your Access Key" autocomplete="off" spellcheck="false">
+      </div>
+      <p>For local lab testing only. Your key is not saved. <a href="https://unsplash.com/developers" target="_blank" rel="noopener noreferrer">Get an access key</a>.</p>
+    </section>
+    <div class="results-heading">
+      <h2>Photo results</h2>
+      <span id="method-label" class="method-label" hidden></span>
+    </div>
+    <p id="status" role="status" aria-live="polite">Enter your access key and search using any of the three methods.</p>
+    <section id="gallery" class="gallery" aria-label="Search results" aria-busy="false"></section>
+  </main>
+  <footer>CPIT 405 · Asynchronous JavaScript · Photos from <a href="https://unsplash.com/?utm_source=cpit405_lab7&utm_medium=referral" target="_blank" rel="noopener noreferrer">Unsplash</a></footer>
+</body>
+</html>

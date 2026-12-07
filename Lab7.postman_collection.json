@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "CPIT405 Lab 7 \u2014 Unsplash Search",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "access_key",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "query",
+      "value": "Makkah",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Search photos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Client-ID {{access_key}}"
+          },
+          {
+            "key": "Accept-Version",
+            "value": "v1"
+          }
+        ],
+        "url": {
+          "raw": "https://api.unsplash.com/search/photos?query={{query}}&per_page=12&content_filter=high",
+          "protocol": "https",
+          "host": [
+            "api",
+            "unsplash",
+            "com"
+          ],
+          "path": [
+            "search",
+            "photos"
+          ],
+          "query": [
+            {
+              "key": "query",
+              "value": "{{query}}"
+            },
+            {
+              "key": "per_page",
+              "value": "12"
+            },
+            {
+              "key": "content_filter",
+              "value": "high"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('JSON response', () => pm.response.to.be.json);",
+              "pm.test('Contains search results and photo URLs', () => {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.results).to.be.an('array');",
+              "    body.results.forEach(photo => pm.expect(photo.urls.regular).to.be.a('string'));",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
